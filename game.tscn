@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dn4k4py5y8kic"]
 
 [ext_resource type="Shader" uid="uid://cwbym8atlo7i3" path="res://shaders/2d/FluidDrop.gdshader" id="1_80nbo"]
+[ext_resource type="Texture2D" uid="uid://c58bywntxropp" path="res://images/misc/cursor.png" id="1_eow3j"]
+[ext_resource type="Script" uid="uid://dof0ufn54b6wc" path="res://CursorHandler.cs" id="1_j5wjh"]
 [ext_resource type="Script" uid="uid://whrhmacm5nwe" path="res://MainMenuHandler.cs" id="1_ryrav"]
 [ext_resource type="PackedScene" uid="uid://blixynfygdi7h" path="res://scenes/ui/MenuItem.tscn" id="3_7jktm"]
 [ext_resource type="FontFile" uid="uid://c1h6dxw3ks2jy" path="res://fonts/QUARANTINE REGULATIONS.ttf" id="3_fc0e3"]
@@ -43,6 +45,18 @@ shader_parameter/shininess = 132.00000608
 shader_parameter/fresnel = 1.0
 
 [node name="Game" type="Node" unique_id=1187105169]
+
+[node name="CursorLayer" type="CanvasLayer" parent="." unique_id=687875524 node_paths=PackedStringArray("Cursor")]
+layer = 2
+script = ExtResource("1_j5wjh")
+Cursor = NodePath("TextureRect")
+
+[node name="TextureRect" type="TextureRect" parent="CursorLayer" unique_id=1190779135]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("1_eow3j")
+stretch_mode = 2
 
 [node name="MainMenu" type="Node" parent="." unique_id=487968739 node_paths=PackedStringArray("DropEffect", "GameTitle", "Logo")]
 script = ExtResource("1_ryrav")
@@ -95,6 +109,10 @@ ItemName = "Begin"
 [node name="Settings" parent="MainMenu/BackgroundLayer/MenuItemsRoot/VBoxContainer" unique_id=427433549 instance=ExtResource("3_7jktm")]
 layout_mode = 2
 ItemName = "Settings"
+
+[node name="Quit" parent="MainMenu/BackgroundLayer/MenuItemsRoot/VBoxContainer" unique_id=1097087015 instance=ExtResource("3_7jktm")]
+layout_mode = 2
+ItemName = "Quit"
 
 [node name="GameTitle" type="RichTextLabel" parent="MainMenu/BackgroundLayer" unique_id=923235243]
 offset_left = 3.0
