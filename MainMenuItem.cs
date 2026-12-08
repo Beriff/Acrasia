@@ -4,12 +4,23 @@ using System;
 public partial class MainMenuItem : Control
 {
 	[Export] public Control Selector;
-	// Called when the node enters the scene tree for the first time.
+	[Export] public Label Label;
+	public event Action ItemClicked = delegate {};
+
+	private bool _hovered = false;
+	
+	[Export] public string ItemName
+	{
+		get => Label.Text;
+		set => Label.Text = value;
+	}
+
 	public override void _Ready()
 	{
 		Selector.Size = Vector2.Zero;
 		MouseEntered += () =>
 		{
+			_hovered = true;
 			var tween = CreateTween()
 			.SetEase(Tween.EaseType.InOut)
 			.SetTrans(Tween.TransitionType.Expo);
@@ -22,6 +33,7 @@ public partial class MainMenuItem : Control
 		};
 		MouseExited += () =>
 		{
+			_hovered = false;
 			var tween = CreateTween()
 			.SetEase(Tween.EaseType.InOut)
 			.SetTrans(Tween.TransitionType.Expo);
@@ -34,8 +46,15 @@ public partial class MainMenuItem : Control
 		};
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
+	public override void _UnhandledInput(InputEvent @event)
 	{
+		if(
+			@event is InputEventMouseButton m 
+			&& m.Pressed
+			&& m.ButtonIndex == MouseButton.Left
+			&& _hovered)
+		{
+			ItemClicked.Invoke();
+		}
 	}
 }

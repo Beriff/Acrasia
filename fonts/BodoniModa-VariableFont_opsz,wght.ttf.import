@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bje31dark4as4"
-path="res://.godot/imported/Copse-Regular.ttf-421d4a26e4eaf7384807200813847a18.fontdata"
+uid="uid://gikyevrfmt4i"
+path="res://.godot/imported/BodoniModa-VariableFont_opsz,wght.ttf-8b986a7657254078558a601533eef98d.fontdata"
 
 [deps]
 
-source_file="res://fonts/Copse-Regular.ttf"
-dest_files=["res://.godot/imported/Copse-Regular.ttf-421d4a26e4eaf7384807200813847a18.fontdata"]
+source_file="res://fonts/BodoniModa-VariableFont_opsz,wght.ttf"
+dest_files=["res://.godot/imported/BodoniModa-VariableFont_opsz,wght.ttf-8b986a7657254078558a601533eef98d.fontdata"]
 
 [params]
 

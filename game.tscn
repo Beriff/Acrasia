@@ -2,10 +2,9 @@
 
 [ext_resource type="Shader" uid="uid://cwbym8atlo7i3" path="res://shaders/2d/FluidDrop.gdshader" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://whrhmacm5nwe" path="res://MainMenuHandler.cs" id="1_ryrav"]
-[ext_resource type="Script" uid="uid://cmdkcis4yq200" path="res://MainMenuItem.cs" id="2_fc0e3"]
-[ext_resource type="FontFile" uid="uid://bje31dark4as4" path="res://fonts/Copse-Regular.ttf" id="2_feb5d"]
-[ext_resource type="Shader" uid="uid://dm0mx3d43hk3" path="res://shaders/2d/ColorInverter.gdshader" id="3_7jktm"]
+[ext_resource type="PackedScene" uid="uid://blixynfygdi7h" path="res://scenes/ui/MenuItem.tscn" id="3_7jktm"]
 [ext_resource type="FontFile" uid="uid://c1h6dxw3ks2jy" path="res://fonts/QUARANTINE REGULATIONS.ttf" id="3_fc0e3"]
+[ext_resource type="AudioStream" uid="uid://dup2sq45p3vhv" path="res://music/placeholder-menu.mp3" id="7_eow3j"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e2o6t"]
 shader = ExtResource("1_80nbo")
@@ -42,13 +41,6 @@ shader_parameter/light_dir = Vector2(-0.5, -0.6)
 shader_parameter/specular = 0.8
 shader_parameter/shininess = 132.00000608
 shader_parameter/fresnel = 1.0
-
-[sub_resource type="LabelSettings" id="LabelSettings_7jktm"]
-font = ExtResource("2_feb5d")
-font_size = 32
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ryrav"]
-shader = ExtResource("3_7jktm")
 
 [node name="Game" type="Node" unique_id=1187105169]
 
@@ -96,73 +88,13 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 15
 
-[node name="MenuItem" type="Control" parent="MainMenu/BackgroundLayer/MenuItemsRoot/VBoxContainer" unique_id=1297622451 node_paths=PackedStringArray("Selector")]
-custom_minimum_size = Vector2(0, 30)
+[node name="Begin" parent="MainMenu/BackgroundLayer/MenuItemsRoot/VBoxContainer" unique_id=222220849 instance=ExtResource("3_7jktm")]
 layout_mode = 2
-mouse_filter = 1
-script = ExtResource("2_fc0e3")
-Selector = NodePath("Selector")
+ItemName = "Begin"
 
-[node name="Label" type="Label" parent="MainMenu/BackgroundLayer/MenuItemsRoot/VBoxContainer/MenuItem" unique_id=1465351254]
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -5.0
-offset_bottom = 5.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Begin"
-label_settings = SubResource("LabelSettings_7jktm")
-
-[node name="Selector" type="ColorRect" parent="MainMenu/BackgroundLayer/MenuItemsRoot/VBoxContainer/MenuItem" unique_id=697818931]
-z_index = 1
-material = SubResource("ShaderMaterial_ryrav")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -834.0
-offset_right = 834.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
-
-[node name="MenuItem2" type="Control" parent="MainMenu/BackgroundLayer/MenuItemsRoot/VBoxContainer" unique_id=1306135798 node_paths=PackedStringArray("Selector")]
-custom_minimum_size = Vector2(0, 30)
+[node name="Settings" parent="MainMenu/BackgroundLayer/MenuItemsRoot/VBoxContainer" unique_id=427433549 instance=ExtResource("3_7jktm")]
 layout_mode = 2
-mouse_filter = 1
-script = ExtResource("2_fc0e3")
-Selector = NodePath("Selector")
-
-[node name="Label" type="Label" parent="MainMenu/BackgroundLayer/MenuItemsRoot/VBoxContainer/MenuItem2" unique_id=1363838000]
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -5.0
-offset_bottom = 5.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Settings"
-label_settings = SubResource("LabelSettings_7jktm")
-
-[node name="Selector" type="ColorRect" parent="MainMenu/BackgroundLayer/MenuItemsRoot/VBoxContainer/MenuItem2" unique_id=1973621046]
-z_index = 1
-material = SubResource("ShaderMaterial_ryrav")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -834.0
-offset_right = 834.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
+ItemName = "Settings"
 
 [node name="GameTitle" type="RichTextLabel" parent="MainMenu/BackgroundLayer" unique_id=923235243]
 offset_left = 3.0
@@ -196,3 +128,7 @@ theme_override_font_sizes/normal_font_size = 100
 text = "rime avian"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="MainMenuPlayer" type="AudioStreamPlayer2D" parent="MainMenu" unique_id=465216838]
+stream = ExtResource("7_eow3j")
+autoplay = true

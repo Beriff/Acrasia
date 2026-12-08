@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://blixynfygdi7h"]
+
+[ext_resource type="Script" uid="uid://cmdkcis4yq200" path="res://MainMenuItem.cs" id="1_v02ap"]
+[ext_resource type="FontFile" uid="uid://gikyevrfmt4i" path="res://fonts/BodoniModa-VariableFont_opsz,wght.ttf" id="2_jy7iq"]
+[ext_resource type="Shader" uid="uid://dm0mx3d43hk3" path="res://shaders/2d/ColorInverter.gdshader" id="3_gxcr1"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7jktm"]
+font = ExtResource("2_jy7iq")
+font_size = 32
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ryrav"]
+shader = ExtResource("3_gxcr1")
+
+[node name="MenuItem" type="Control" unique_id=222220849 node_paths=PackedStringArray("Selector", "Label")]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 1
+script = ExtResource("1_v02ap")
+Selector = NodePath("Selector")
+Label = NodePath("Label")
+
+[node name="Label" type="Label" parent="." unique_id=1838402396]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Begin"
+label_settings = SubResource("LabelSettings_7jktm")
+
+[node name="Selector" type="ColorRect" parent="." unique_id=1515019393]
+z_index = 1
+material = SubResource("ShaderMaterial_ryrav")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -834.0
+offset_right = 834.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
