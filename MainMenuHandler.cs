@@ -1,18 +1,41 @@
 using Godot;
 using System;
+using System.Threading.Tasks;
 
 public partial class MainMenuHandler : Node
 {
 	[Export] public Control DropEffect;
 	[Export] public Control GameTitle;
 	[Export] public Control Logo;
+
+	// Buttons
+	[Export] public MainMenuItem BeginButton;
+
 	private ShaderMaterial _dropEffectShader;
-	// Called when the node enters the scene tree for the first time.
+	
 	public override void _Ready()
 	{
 		_dropEffectShader = DropEffect.Material as ShaderMaterial;
 		DropEffect.Visible = false;
 		GameTitle.Visible = false;
+
+		// bind actions for buttons
+		BeginButton.ItemClicked += async () =>
+		{
+			var game = GetParent();
+
+			var loadingMenu = LoadingMenuHandler.CreateLoadingMenu(game);
+			loadingMenu.FadedIn += () =>
+			{
+				var hubScene = ResourceLoader.Load<PackedScene>("res://scenes/game/Hub.tscn");
+				var hub = hubScene.Instantiate<HubHandler>();
+				game.AddChild(hub);
+				QueueFree();
+				loadingMenu.MakeDisappear();
+			};
+
+			
+		};
 
 		PlayLogoIntro();
 	}

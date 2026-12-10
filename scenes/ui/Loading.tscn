@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dx204efn6ip5e"]
+
+[ext_resource type="Script" uid="uid://c64ofqcwnwo51" path="res://LoadingMenuHandler.cs" id="1_bpd5d"]
+[ext_resource type="Shader" uid="uid://cxwtiiw2kkka6" path="res://shaders/2d/LoadingIndicator.gdshader" id="2_ymwp1"]
+[ext_resource type="FontFile" uid="uid://gikyevrfmt4i" path="res://fonts/BodoniModa-VariableFont_opsz,wght.ttf" id="3_s257o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7jktm"]
+shader = ExtResource("2_ymwp1")
+shader_parameter/size = 0.65
+shader_parameter/inner_size = 0.6000000285
+shader_parameter/period = 2.00000008848023
+shader_parameter/edge_softness = 0.5050000239875
+shader_parameter/aspect = 1.0
+shader_parameter/dark_color = Color(0, 0, 0, 1)
+shader_parameter/light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ryrav"]
+font = ExtResource("3_s257o")
+font_size = 28
+font_color = Color(0, 0, 0, 1)
+
+[node name="Loading" type="CanvasLayer" unique_id=1702015966 node_paths=PackedStringArray("Background")]
+script = ExtResource("1_bpd5d")
+Background = NodePath("Background")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1587614539]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoadingArea" type="Control" parent="Background" unique_id=2059356319]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -46.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/LoadingArea" unique_id=353912425]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 123.0
+offset_top = -4.5
+offset_bottom = 4.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Background/LoadingArea/HBoxContainer" unique_id=1238357254]
+material = SubResource("ShaderMaterial_7jktm")
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Background/LoadingArea/HBoxContainer" unique_id=1373306728]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Stand By..."
+label_settings = SubResource("LabelSettings_ryrav")
+vertical_alignment = 1

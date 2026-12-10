@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://diy026pjwbt8g"]
+
+[ext_resource type="Shader" uid="uid://btm6cmw7rl0c0" path="res://shaders/3d/map/BottomLayerMap.gdshader" id="1_4obn3"]
+[ext_resource type="Script" uid="uid://csdcgoucmyjj8" path="res://scenes/game/HubHandler.cs" id="1_8f44x"]
+[ext_resource type="Shader" uid="uid://d260jn6u4ar10" path="res://shaders/3d/map/BackLayerMap.gdshader" id="2_8f44x"]
+[ext_resource type="Shader" uid="uid://byvewx3cmkf08" path="res://shaders/3d/SquareLattice.gdshader" id="3_crjpq"]
+[ext_resource type="Texture2D" uid="uid://ci2755lne6d6n" path="res://images/misc/map/map_01.png" id="3_ry5fg"]
+[ext_resource type="Shader" uid="uid://pg72onratp5x" path="res://shaders/3d/map/FrontLayerMap.gdshader" id="4_crjpq"]
+[ext_resource type="Shader" uid="uid://03f6md784bc0" path="res://shaders/2d/camera_fx/Vignette.gdshader" id="5_chvxg"]
+[ext_resource type="Script" uid="uid://67yy55tonhtb" path="res://scenes/game/HubCameraHandler.cs" id="7_crjpq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j5wjh"]
+render_priority = 0
+shader = ExtResource("1_4obn3")
+shader_parameter/back_color = Color(0.12225223, 0.12225223, 0.12225223, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vef74"]
+material = SubResource("ShaderMaterial_j5wjh")
+size = Vector2(10, 10)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_chvxg"]
+render_priority = 0
+shader = ExtResource("3_crjpq")
+shader_parameter/grid_size = 17.45200078147
+shader_parameter/square_size = 0.10000000475
+shader_parameter/edge_softness = 0.01
+shader_parameter/square_color = Color(0.2231029, 0.2231029, 0.22310287, 1)
+shader_parameter/bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8f44x"]
+material = SubResource("ShaderMaterial_chvxg")
+size = Vector2(10, 10)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7jktm"]
+render_priority = 0
+shader = ExtResource("2_8f44x")
+shader_parameter/map = ExtResource("3_ry5fg")
+shader_parameter/neutral_color = Color(0.10747976, 0.10747973, 0.10747973, 1)
+shader_parameter/highlight_color = Color(0.51858515, 0.42803112, 0, 1)
+shader_parameter/stripe_width = 0.003
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_feb5d"]
+material = SubResource("ShaderMaterial_7jktm")
+size = Vector2(10, 10)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ryrav"]
+render_priority = 0
+shader = ExtResource("4_crjpq")
+shader_parameter/map = ExtResource("3_ry5fg")
+shader_parameter/neutral_color = Color(0, 0, 0, 1)
+shader_parameter/highlight_color = Color(0.8965342, 0.74631184, 0, 1)
+shader_parameter/stripe_width = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_eow3j"]
+material = SubResource("ShaderMaterial_ryrav")
+size = Vector2(10, 10)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vef74"]
+shader = ExtResource("5_chvxg")
+shader_parameter/vignette_color = Color(0.103743516, 0.10374353, 0.103743516, 1)
+shader_parameter/radius = 1.36800006498
+shader_parameter/softness = 0.58400002704148
+shader_parameter/keep_aspect = false
+
+[node name="Hub" type="Node" unique_id=235212499]
+script = ExtResource("1_8f44x")
+
+[node name="Overworld" type="Node3D" parent="." unique_id=2128024752]
+
+[node name="Map" type="Node3D" parent="Overworld" unique_id=238358790]
+
+[node name="BottomLayer" type="MeshInstance3D" parent="Overworld/Map" unique_id=445562367]
+transform = Transform3D(1.7189434, 0, 0, 0, 1, 0, 0, 0, 1.4646413, 0, -0.31281233, 0)
+mesh = SubResource("PlaneMesh_vef74")
+
+[node name="MidBottomLayer" type="MeshInstance3D" parent="Overworld/Map" unique_id=1065764761]
+transform = Transform3D(1.2892075, 0, 0, 0, 1, 0, 0, 0, 1.2449452, 0, -0.14002037, 0)
+mesh = SubResource("PlaneMesh_8f44x")
+
+[node name="BackLayer" type="MeshInstance3D" parent="Overworld/Map" unique_id=1054884090]
+transform = Transform3D(1.1, 0, 0, 0, 1, 0, 0, 0, 1.1, 0, 0, 0)
+mesh = SubResource("PlaneMesh_feb5d")
+
+[node name="FrontLayer" type="MeshInstance3D" parent="Overworld/Map" unique_id=46574761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06830323, 0.15838599, 0.0463506)
+mesh = SubResource("PlaneMesh_eow3j")
+
+[node name="Camera3D" type="Camera3D" parent="Overworld" unique_id=1027918783]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 2.0738814, 1.4904146)
+script = ExtResource("7_crjpq")
+MaxDistance = 0.1
+DragSensitivity = 0.01
+FalloffExponent = 10.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Overworld" unique_id=1432621356]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.8331814, 0)
+
+[node name="CameraFXLayer" type="CanvasLayer" parent="." unique_id=529400015]
+
+[node name="Root" type="Control" parent="CameraFXLayer" unique_id=1585916388]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Vignette" type="ColorRect" parent="CameraFXLayer/Root" unique_id=1465210740]
+material = SubResource("ShaderMaterial_vef74")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
